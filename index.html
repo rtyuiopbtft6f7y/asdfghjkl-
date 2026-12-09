@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ — Фестиваль современного искусства</title>
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #F7F6F3; 
+            color: #1A1A1A;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .faq-container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+
+        .faq-subtitle {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #888;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .faq-title {
+            font-size: 42px;
+            line-height: 1.1;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .faq-description {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #666;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+
+        .faq-list {
+            list-style: none;
+            border-top: 1px solid #E5E5E5; /* Верхняя граница списка */
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #E5E5E5;
+        }
+
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 24px 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            color: inherit;
+            transition: opacity 0.2s ease;
+        }
+
+        .faq-question:hover {
+            opacity: 0.7;
+        }
+
+        .faq-number {
+            font-size: 12px;
+            color: #999;
+            width: 40px;
+            flex-shrink: 0;
+        }
+
+        .faq-text {
+            font-size: 16px;
+            font-weight: 600;
+            flex-grow: 1;
+            padding-right: 20px;
+        }
+
+        .faq-icon {
+            font-size: 20px;
+            font-weight: 300;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+        }
+
+      
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .faq-answer-content {
+            padding: 0 40px 24px 40px; /* Отступ слева под текст, чтобы выровнять с вопросом */
+            font-size: 15px;
+            line-height: 1.5;
+            color: #555;
+        }
+
+       
+        .faq-item.active .faq-answer {
+            opacity: 1;
+            /* max-height задается через JS для плавности */
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg); /* Плюс превращается в крестик */
+        }
+
+        .faq-item.active .faq-text {
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="faq-container">
+        <div class="faq-subtitle">Фестиваль современного искусства</div>
+        <h1 class="faq-title">Часто задаваемые<br>вопросы</h1>
+        <p class="faq-description">Перед посещением выставок ознакомьтесь с ответами на самые популярные вопросы.</p>
+
+        <ul class="faq-list">
+ 
+            <li class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    <span class="faq-number">01</span>
+                    <span class="faq-text">Можно ли посетить все выставки по одному билету?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Да. Единый билет действует на все публичные экспозиции фестиваля в течение выбранной даты.
+                    </div>
+                </div>
+            </li>
+
+
+            <li class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    <span class="faq-number">02</span>
+                    <span class="faq-text">Нужно ли заранее записываться на экскурсии?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Большинство экскурсий доступны без записи, однако авторские маршруты требуют предварительного бронирования через личный кабинет.
+                    </div>
+                </div>
+            </li>
+
+
+            <li class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    <span class="faq-number">03</span>
+                    <span class="faq-text">Можно ли фотографировать экспонаты?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Фотосъемка разрешена в большинстве залов без использования вспышки.
+                    </div>
+                </div>
+            </li>
+
+
+            <li class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    <span class="faq-number">04</span>
+                    <span class="faq-text">Есть ли скидки для студентов?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Да, при предъявлении действующего студенческого билета.
+                    </div>
+                </div>
+            </li>
+
+  
+            <li class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    <span class="faq-number">05</span>
+                    <span class="faq-text">Можно ли вернуть билет?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Возврат возможен не позднее чем за семь дней до открытия фестиваля.
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const button = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+                const icon = item.querySelector('.faq-icon');
+
+                button.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+
+
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item && otherItem.classList.contains('active')) {
+                            otherItem.classList.remove('active');
+                            otherItem.querySelector('.faq-answer').style.maxHeight = null;
+                            otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                            otherItem.querySelector('.faq-icon').textContent = '+';
+                        }
+                    });
+
+            
+                    if (isActive) {
+                        // Закрываем
+                        item.classList.remove('active');
+                        answer.style.maxHeight = null;
+                        button.setAttribute('aria-expanded', 'false');
+                        icon.textContent = '+';
+                    } else {
+
+                        item.classList.add('active');
+                        answer.style.maxHeight = answer.scrollHeight + 'px';
+                        button.setAttribute('aria-expanded', 'true');
+                        icon.textContent = '×'; 
+                });
+            });
+        });
+    </script>
+</body>
+</html>
