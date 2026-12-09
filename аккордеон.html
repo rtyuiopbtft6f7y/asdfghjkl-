@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FAQ — Фестиваль современного искусства</title>
     <style>
-        /* Базовые стили и сброс */
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -14,7 +14,7 @@
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #F7F6F3; /* Цвет фона с макета */
+            background-color: #F7F6F3; 
             color: #1A1A1A;
             display: flex;
             justify-content: center;
@@ -26,7 +26,7 @@
             max-width: 800px;
         }
 
-        /* Заголовок и описание */
+
         .faq-subtitle {
             font-size: 11px;
             text-transform: uppercase;
@@ -52,7 +52,7 @@
             max-width: 600px;
         }
 
-        /* Список вопросов */
+
         .faq-list {
             list-style: none;
             border-top: 1px solid #E5E5E5; /* Верхняя граница списка */
@@ -62,7 +62,7 @@
             border-bottom: 1px solid #E5E5E5;
         }
 
-        /* Кнопка вопроса */
+
         .faq-question {
             width: 100%;
             display: flex;
@@ -95,7 +95,6 @@
             padding-right: 20px;
         }
 
-        /* Иконка (плюс/крестик) */
         .faq-icon {
             font-size: 20px;
             font-weight: 300;
@@ -107,7 +106,7 @@
             height: 24px;
         }
 
-        /* Блок с ответом */
+      
         .faq-answer {
             max-height: 0;
             overflow: hidden;
@@ -122,7 +121,7 @@
             color: #555;
         }
 
-        /* СОСТОЯНИЕ: ОТКРЫТО */
+       
         .faq-item.active .faq-answer {
             opacity: 1;
             /* max-height задается через JS для плавности */
@@ -145,7 +144,7 @@
         <p class="faq-description">Перед посещением выставок ознакомьтесь с ответами на самые популярные вопросы.</p>
 
         <ul class="faq-list">
-            <!-- Вопрос 1 -->
+ 
             <li class="faq-item">
                 <button class="faq-question" aria-expanded="false">
                     <span class="faq-number">01</span>
@@ -159,7 +158,7 @@
                 </div>
             </li>
 
-            <!-- Вопрос 2 -->
+
             <li class="faq-item">
                 <button class="faq-question" aria-expanded="false">
                     <span class="faq-number">02</span>
@@ -173,7 +172,7 @@
                 </div>
             </li>
 
-            <!-- Вопрос 3 -->
+
             <li class="faq-item">
                 <button class="faq-question" aria-expanded="false">
                     <span class="faq-number">03</span>
@@ -187,7 +186,7 @@
                 </div>
             </li>
 
-            <!-- Вопрос 4 -->
+
             <li class="faq-item">
                 <button class="faq-question" aria-expanded="false">
                     <span class="faq-number">04</span>
@@ -201,7 +200,7 @@
                 </div>
             </li>
 
-            <!-- Вопрос 5 -->
+  
             <li class="faq-item">
                 <button class="faq-question" aria-expanded="false">
                     <span class="faq-number">05</span>
@@ -229,8 +228,7 @@
                 button.addEventListener('click', () => {
                     const isActive = item.classList.contains('active');
 
-                    // Закрываем все остальные открытые элементы (опционально)
-                    // Если не нужно, чтобы открывался только один - удали этот блок
+
                     faqItems.forEach(otherItem => {
                         if (otherItem !== item && otherItem.classList.contains('active')) {
                             otherItem.classList.remove('active');
@@ -240,7 +238,7 @@
                         }
                     });
 
-                    // Переключаем текущий элемент
+            
                     if (isActive) {
                         // Закрываем
                         item.classList.remove('active');
@@ -248,13 +246,11 @@
                         button.setAttribute('aria-expanded', 'false');
                         icon.textContent = '+';
                     } else {
-                        // Открываем
+
                         item.classList.add('active');
-                        // Устанавливаем max-height равным высоте контента для плавной анимации
                         answer.style.maxHeight = answer.scrollHeight + 'px';
                         button.setAttribute('aria-expanded', 'true');
-                        icon.textContent = '×'; // Крестик
-                    }
+                        icon.textContent = '×'; 
                 });
             });
         });
